@@ -1,0 +1,62 @@
+# =============================================================================
+# Job Scraper configuration
+# All non-secret configuration lives here (per project constraints).
+# Secrets (if any) belong in a .env file (see .env.example).
+# =============================================================================
+
+# Which sources to run. Toggle each on/off independently.
+sources:
+  greenhouse: true
+  lever: true
+  indeed: false      # Playwright-based, best-effort, fragile. Enable explicitly.
+  linkedin: false    # Playwright-based, best-effort, fragile. Enable explicitly.
+
+# Company "slugs" used by the public ATS JSON APIs.
+# Greenhouse: https://boards-api.greenhouse.io/v1/boards/<slug>/jobs
+# Lever:      https://api.lever.co/v0/postings/<slug>?mode=json
+companies:
+  greenhouse:
+    - airbnb
+    - stripe
+    - figma
+  lever:
+    - netflix
+    - palantir
+
+# Keyword searches for the Playwright scrapers (Indeed / LinkedIn).
+# Each entry becomes one search query.
+searches:
+  indeed:
+    - query: "python developer"
+      location: "Remote"
+      max_results: 15
+  linkedin:
+    - query: "backend engineer"
+      location: "Remote"
+      max_results: 15
+
+# Network behaviour shared by all scrapers.
+network:
+  # Max requests per second to ANY single domain (hard constraint).
+  rate_limit_per_second: 1.0
+  # Respect robots.txt for Playwright scrapers.
+  respect_robots_txt: true
+  # Per-request timeout (seconds).
+  request_timeout: 30.0
+  # Random human-like delay range between Playwright actions (seconds).
+  min_action_delay: 0.5
+  max_action_delay: 2.5
+
+# Local LLM (Ollama) settings — see Part 3.
+ollama:
+  enabled: true
+  base_url: "http://localhost:11434"
+  model: "gemma4:12b"     # change to match your `ollama list`
+  # 12B is large/slow; give generation a generous timeout.
+  request_timeout: 300.0
+  # Run the analyzer pass after scraping.
+  analyze_after_scrape: true
+
+# Storage.
+database:
+  path: "jobs.db"

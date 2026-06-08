@@ -1,0 +1,77 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "UserProfile",
+  "description": "Schema for the user profile stored in chrome.storage.local under the key 'userProfile'.",
+  "type": "object",
+  "properties": {
+    "personal": {
+      "type": "object",
+      "properties": {
+        "first_name": { "type": "string", "default": "" },
+        "last_name": { "type": "string", "default": "" },
+        "email": { "type": "string", "format": "email", "default": "" },
+        "phone": { "type": "string", "default": "" },
+        "address": { "type": "string", "default": "" },
+        "city": { "type": "string", "default": "" },
+        "state": { "type": "string", "default": "" },
+        "zip": { "type": "string", "default": "" },
+        "country": { "type": "string", "default": "" },
+        "linkedin_url": { "type": "string", "default": "" },
+        "github_url": { "type": "string", "default": "" },
+        "portfolio_url": { "type": "string", "default": "" }
+      },
+      "additionalProperties": false
+    },
+    "work": {
+      "type": "object",
+      "properties": {
+        "current_company": { "type": "string", "default": "" },
+        "current_title": { "type": "string", "default": "" },
+        "years_experience": { "type": "string", "default": "" },
+        "resume_text": { "type": "string", "default": "" }
+      },
+      "additionalProperties": false
+    },
+    "preferences": {
+      "type": "object",
+      "properties": {
+        "desired_salary": { "type": "string", "default": "" },
+        "work_type": {
+          "type": "string",
+          "enum": ["remote", "hybrid", "onsite"],
+          "default": "remote"
+        },
+        "availability": { "type": "string", "default": "" }
+      },
+      "additionalProperties": false
+    },
+    "answers": {
+      "type": "object",
+      "description": "Common application yes/no and free-text questions.",
+      "properties": {
+        "work_authorization": {
+          "type": "string",
+          "description": "Are you authorized to work in this country?",
+          "default": "Yes"
+        },
+        "sponsorship": {
+          "type": "string",
+          "description": "Will you now or in the future require sponsorship?",
+          "default": "No"
+        },
+        "require_relocation": {
+          "type": "string",
+          "description": "Are you willing to relocate?",
+          "default": "No"
+        },
+        "criminal_record": {
+          "type": "string",
+          "description": "Have you ever been convicted of a crime?",
+          "default": "No"
+        }
+      },
+      "additionalProperties": true
+    }
+  },
+  "additionalProperties": false
+}

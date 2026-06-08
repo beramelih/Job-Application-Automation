@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Job Application Autofill</title>
+    <link rel="stylesheet" href="popup.css" />
+  </head>
+  <body>
+    <header class="header">
+      <h1>Job Autofill</h1>
+      <span id="status-dot" class="dot" title="Ollama status"></span>
+    </header>
+
+    <section class="panel">
+      <div class="tab-info">
+        <div class="row">
+          <span class="muted">Page</span>
+          <span id="tab-url" class="ellipsis">—</span>
+        </div>
+        <div class="row">
+          <span class="muted">Fields detected</span>
+          <span id="field-count" class="badge">0</span>
+        </div>
+        <div class="row">
+          <span class="muted">Matched</span>
+          <span id="match-count" class="badge badge-green">0</span>
+        </div>
+      </div>
+
+      <div class="actions">
+        <button id="btn-preview" class="btn">Preview matches</button>
+        <button id="btn-autofill" class="btn btn-primary">Autofill</button>
+      </div>
+
+      <div id="preview-wrap" class="preview hidden">
+        <table class="preview-table">
+          <thead>
+            <tr><th>Field</th><th>Profile key</th><th>Value</th></tr>
+          </thead>
+          <tbody id="preview-body"></tbody>
+        </table>
+      </div>
+
+      <div class="actions cover-letter">
+        <button id="btn-cover-letter" class="btn">Generate cover letter</button>
+        <button id="btn-regenerate" class="btn btn-ghost hidden">Regenerate</button>
+      </div>
+    </section>
+
+    <details class="profile-editor">
+      <summary>Edit Profile</summary>
+      <form id="profile-form">
+        <fieldset>
+          <legend>Personal</legend>
+          <label>First name <input name="personal.first_name" /></label>
+          <label>Last name <input name="personal.last_name" /></label>
+          <label>Email <input name="personal.email" type="email" /></label>
+          <label>Phone <input name="personal.phone" /></label>
+          <label>Address <input name="personal.address" /></label>
+          <label>City <input name="personal.city" /></label>
+          <label>State <input name="personal.state" /></label>
+          <label>Zip <input name="personal.zip" /></label>
+          <label>Country <input name="personal.country" /></label>
+          <label>LinkedIn URL <input name="personal.linkedin_url" /></label>
+          <label>GitHub URL <input name="personal.github_url" /></label>
+          <label>Portfolio URL <input name="personal.portfolio_url" /></label>
+        </fieldset>
+
+        <fieldset>
+          <legend>Work</legend>
+          <label>Current company <input name="work.current_company" /></label>
+          <label>Current title <input name="work.current_title" /></label>
+          <label>Years experience <input name="work.years_experience" /></label>
+          <label>Resume text
+            <textarea name="work.resume_text" rows="4"></textarea>
+          </label>
+        </fieldset>
+
+        <fieldset>
+          <legend>Preferences</legend>
+          <label>Desired salary <input name="preferences.desired_salary" /></label>
+          <label>Work type
+            <select name="preferences.work_type">
+              <option value="remote">remote</option>
+              <option value="hybrid">hybrid</option>
+              <option value="onsite">onsite</option>
+            </select>
+          </label>
+          <label>Availability <input name="preferences.availability" /></label>
+        </fieldset>
+
+        <fieldset>
+          <legend>Common answers</legend>
+          <label>Work authorization <input name="answers.work_authorization" /></label>
+          <label>Sponsorship required <input name="answers.sponsorship" /></label>
+          <label>Willing to relocate <input name="answers.require_relocation" /></label>
+        </fieldset>
+
+        <fieldset>
+          <legend>Local LLM (Ollama)</legend>
+          <label>Base URL <input name="settings.ollamaBaseUrl" /></label>
+          <label>Model <input name="settings.ollamaModel" /></label>
+          <label class="checkbox">
+            <input type="checkbox" name="settings.ollamaEnabled" /> Enable LLM assistance
+          </label>
+        </fieldset>
+
+        <button type="submit" class="btn btn-primary full">Save profile</button>
+      </form>
+    </details>
+
+    <div id="toast" class="toast hidden"></div>
+
+    <script src="popup.js"></script>
+  </body>
+</html>

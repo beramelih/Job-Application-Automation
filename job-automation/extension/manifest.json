@@ -1,0 +1,55 @@
+{
+  "manifest_version": 3,
+  "name": "Job Application Autofill",
+  "version": "1.0.0",
+  "description": "Detects job application forms and autofills them from your stored profile, with local-LLM assistance via Ollama.",
+  "permissions": [
+    "storage",
+    "activeTab",
+    "scripting"
+  ],
+  "host_permissions": [
+    "*://*.greenhouse.io/*",
+    "*://*.lever.co/*",
+    "*://*.workday.com/*",
+    "*://*.myworkdayjobs.com/*",
+    "*://*.taleo.net/*",
+    "*://*.jobvite.com/*",
+    "*://*.linkedin.com/*",
+    "*://*.indeed.com/*",
+    "http://localhost:11434/*"
+  ],
+  "background": {
+    "service_worker": "background/service_worker.js"
+  },
+  "action": {
+    "default_title": "Job Application Autofill",
+    "default_popup": "popup/popup.html"
+  },
+  "content_scripts": [
+    {
+      "matches": [
+        "*://*.greenhouse.io/*",
+        "*://*.lever.co/*",
+        "*://*.workday.com/*",
+        "*://*.myworkdayjobs.com/*",
+        "*://*.taleo.net/*",
+        "*://*.jobvite.com/*",
+        "*://*.linkedin.com/*",
+        "*://*.indeed.com/*"
+      ],
+      "js": [
+        "content/field_mapper.js",
+        "content/content.js"
+      ],
+      "run_at": "document_idle",
+      "all_frames": true
+    }
+  ],
+  "web_accessible_resources": [
+    {
+      "resources": ["data/user_profile_schema.json"],
+      "matches": ["<all_urls>"]
+    }
+  ]
+}
